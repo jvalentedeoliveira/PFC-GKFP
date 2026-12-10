@@ -185,5 +185,5 @@ reference and are listed in `REPRODUCIBILITY.md`.
 
 ## Use of AI tools
 
-Claude (Anthropic) wrote the Python port and the PFC-R code, proposed the design and ran the experiments and
-analyses. The authors directed the work, and the paper's declaration of AI use describes this.
+Claude (Anthropic) wrote the Python port and the PFC-R code. 
+The authors directed the work, and the paper's declaration of AI use describes this.
