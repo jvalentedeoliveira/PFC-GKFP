@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Ablation over the 30 data sets: mean test accuracy, average rank among the seven variants (Friedman $p=0.06$), mean log-loss, and wins/ties/losses and Holm-adjusted Wilcoxon $p$ of the proposed design against each variant. Best value per column in bold. IR: ideal-region consequents; conv.: conventional estimator (\ref{e:antiga}).}
+\label{tab:ablation}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lccccc}
+\hline
+Variant & Acc. & Rank & Log-loss & W/T/L & $p_{\mathrm{Holm}}$ \\
+\hline
+GKFP + IR (proposed) & 0.787 & 3.48 & 0.515 & -- & -- \\
+GKFP + conv. & 0.786 & 4.28 & 0.505 & 17/2/11 & 1.00 \\
+GK + IR & 0.784 & 4.27 & 0.529 & 19/0/11 & 0.44 \\
+GK + conv. & 0.782 & 4.73 & 0.504 & 20/0/10 & 0.22 \\
+GKFP + IR ($\alpha$-cut only) & 0.786 & 3.58 & 0.521 & 12/9/9 & 1.00 \\
+GKFP + IR (CI only) & \textbf{0.788} & \textbf{3.23} & \textbf{0.497} & 12/1/17 & 1.00 \\
+GKFP + IR, full covariance & 0.779 & 4.42 & 0.555 & 19/0/11 & 0.29 \\
+\hline
+\end{tabular}}
+\end{table}
