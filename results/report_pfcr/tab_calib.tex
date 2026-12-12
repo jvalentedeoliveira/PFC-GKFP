@@ -2,21 +2,22 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\caption{Quality of the probability estimates and size of the models: means over the 30 data sets, average ranks among the nine models in parentheses (lower Brier, log-loss and ECE are better); best value per column in bold. Rules: rules or leaves; Cond.: conditions.}
+\caption{Quality of the probability estimates and size of the models: means over the 30 data sets, average ranks among the ten models in parentheses (lower Brier, log-loss and ECE are better); best value per column in bold. Rules: rules or leaves (summed over the trees for FIGS); Cond.: conditions.}
 \label{tab:calib}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lcccccc}
 \hline
 Model & Brier & Log-loss & ECE & Acc. & Rules & Cond. \\
 \hline
-PFC-R & \textbf{0.272 (2.4)} & \textbf{0.461 (2.2)} & 0.066 (4.5) & 0.808 (3.9) & \textbf{4.6} & \textbf{14.5} \\
-two-phase GKFP PFC & 0.301 (4.8) & 0.515 (3.8) & 0.076 (5.5) & 0.787 (5.7) & 8.7 & 30.1 \\
-SFC & 0.283 (3.7) & 0.517 (3.2) & 0.059 (3.3) & 0.798 (4.5) & 8.2 & 27.6 \\
-Chi-FRBCS & 0.343 (6.6) & 1.513 (7.6) & 0.152 (7.9) & 0.794 (5.2) & 83.6 & 344.3 \\
-KNN & 0.294 (4.7) & 0.928 (7.2) & 0.083 (5.7) & 0.802 (4.0) & -- & -- \\
-SVM & 0.280 (3.9) & 0.526 (2.7) & 0.069 (4.4) & \textbf{0.813 (2.7)} & -- & -- \\
-DT & 0.322 (6.8) & 1.084 (7.9) & 0.103 (7.3) & 0.793 (5.7) & 20.8 & 125.4 \\
-DT (depth $\le 3$) & 0.319 (6.7) & 0.663 (6.2) & 0.060 (3.8) & 0.775 (6.6) & 5.8 & 15.4 \\
-DT (depth $\le 3$, Laplace) & 0.315 (5.5) & 0.533 (4.2) & \textbf{0.055 (2.6)} & 0.775 (6.6) & 5.8 & 15.4 \\
+PFC-R & \textbf{0.272 (2.5)} & \textbf{0.461 (2.2)} & 0.066 (4.7) & 0.808 (4.0) & \textbf{4.6} & \textbf{14.5} \\
+two-phase GKFP PFC & 0.301 (5.2) & 0.515 (3.9) & 0.076 (5.7) & 0.787 (6.2) & 8.7 & 30.1 \\
+SFC & 0.283 (3.9) & 0.517 (3.3) & 0.059 (3.4) & 0.798 (4.9) & 8.2 & 27.6 \\
+Chi-FRBCS & 0.343 (7.2) & 1.513 (8.3) & 0.152 (8.7) & 0.794 (5.7) & 83.6 & 344.3 \\
+FIGS & 0.318 (6.9) & 0.919 (7.8) & 0.092 (7.4) & 0.793 (6.2) & 13.2 & 54.7 \\
+KNN & 0.294 (5.0) & 0.928 (7.6) & 0.083 (6.0) & 0.802 (4.3) & -- & -- \\
+SVM & 0.280 (4.1) & 0.526 (2.8) & 0.069 (4.6) & \textbf{0.813 (3.0)} & -- & -- \\
+DT & 0.322 (7.3) & 1.084 (8.5) & 0.103 (7.9) & 0.793 (6.3) & 20.8 & 125.4 \\
+DT (depth $\le 3$) & 0.319 (7.2) & 0.663 (6.3) & 0.060 (3.9) & 0.775 (7.2) & 5.8 & 15.4 \\
+DT (depth $\le 3$, Laplace) & 0.315 (5.9) & 0.533 (4.2) & \textbf{0.055 (2.7)} & 0.775 (7.2) & 5.8 & 15.4 \\
 \hline
 \end{tabular}}
 \end{table}
