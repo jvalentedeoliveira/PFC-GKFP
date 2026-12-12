@@ -2,7 +2,7 @@
 
 Code, data and per-run results for the paper
 
-> L. Ledo, M. Delgado, J. Valente de Oliveira. *Compact probabilistic fuzzy classifiers from Gustafson–Kessel
+> L. Ledo, J. Valente de Oliveira. *Compact probabilistic fuzzy classifiers from Gustafson–Kessel
 > clustering with focal point and penalized-likelihood fine-tuning.* Submitted to Pattern Recognition Letters.
 
 Every number, table and figure of the paper and of its supplementary material is produced by the scripts in this
@@ -34,15 +34,16 @@ chooses its inputs and hyperparameters on the same validation sets and is tested
 
 | Method | Accuracy | Average rank | Log-loss | Brier score | Rules | Conditions |
 |---|---|---|---|---|---|---|
-| PFC-R | 0.808 | 3.10 | **0.461** | **0.272** | 4.6 | 14.5 |
-| Supervised fuzzy clustering (SFC) | 0.798 | 3.62 | 0.517 | 0.283 | 8.2 | 27.6 |
-| Chi-FRBCS (grid-based fuzzy rules) | 0.794 | 4.23 | 1.513 | 0.343 | 83.6 | 344.3 |
-| k-nearest neighbours | 0.802 | 3.38 | 0.928 | 0.294 | – | – |
-| RBF SVM (Platt scaling) | **0.813** | **2.17** | 0.526 | 0.280 | – | – |
-| Decision tree | 0.793 | 4.50 | 1.084 | 0.322 | 20.8 leaves | 125.4 |
+| PFC-R | 0.808 | 3.28 | **0.461** | **0.272** | 4.6 | 14.5 |
+| Supervised fuzzy clustering (SFC) | 0.798 | 4.02 | 0.517 | 0.283 | 8.2 | 27.6 |
+| Chi-FRBCS (grid-based fuzzy rules) | 0.794 | 4.67 | 1.513 | 0.343 | 83.6 | 344.3 |
+| k-nearest neighbours | 0.802 | 3.68 | 0.928 | 0.294 | – | – |
+| RBF SVM (Platt scaling) | **0.813** | **2.38** | 0.526 | 0.280 | – | – |
+| Decision tree | 0.793 | 5.10 | 1.084 | 0.322 | 20.8 leaves | 125.4 |
+| FIGS (sums of small trees) | 0.793 | 4.87 | 0.919 | 0.318 | 13.2 leaves | 54.7 |
 
 - **Accuracy.** PFC-R is significantly less accurate than the SVM. It is significantly more accurate than the
-  decision tree, Chi-FRBCS and the authors' two earlier designs (Wilcoxon tests with Holm's correction). It does not
+  decision tree, FIGS, Chi-FRBCS and the authors' two earlier designs (Wilcoxon tests with Holm's correction). It does not
   differ significantly from SFC or k-nearest neighbours.
 - **Ablation.** No single element of the design changes accuracy significantly. The elements mainly make the rule
   bases smaller and the probabilities better.
@@ -67,19 +68,22 @@ Main modules in `pfcgk/`:
 | `pfcr.py` | PFC-R (class `PFCR`): initialization, fine-tuning, safeguard, pruning and merging |
 | `gkfp.py` | GKFP clustering and the two-phase PFC of the first version |
 | `models.py` | SFC, Chi-FRBCS and wrappers for k-NN, SVM and decision trees |
+| `run_figs.py` | FIGS (imodels) under the same protocol |
+| `check_gradients.py` | check of the analytic gradients of the fine-tuning objective (supplementary Section S1) |
 | `data.py` | data loading, with the corrections described below |
 | `protocol.py` | splits, standardization, Fisher and mRMR rankings, metrics (accuracy, Brier score, log-loss, ECE) |
 | `analyze.py` | Friedman with Iman–Davenport, Nemenyi critical difference, Wilcoxon with Holm's correction |
 
 ## Installation
 
-Python 3.9 or later with NumPy, SciPy, pandas, scikit-learn and matplotlib:
+Python 3.9 or later with NumPy, SciPy, pandas, scikit-learn, matplotlib and imodels (for FIGS):
 
 ```
 pip install -r requirements.txt
 ```
 
-The results were produced with Python 3.13, NumPy 2.5, SciPy 1.18, pandas 3.0, scikit-learn 1.9 and matplotlib 3.11.
+The results were produced with Python 3.13, NumPy 2.5, SciPy 1.18, pandas 3.0, scikit-learn 1.9, matplotlib 3.11 and
+imodels 3.0.4.
 The data are read from `data/`; set `PFC_DATA` to read them from another folder.
 
 ## Quick start
@@ -118,11 +122,13 @@ python run_holdout3.py ../results/holdout3                   # competitors on Fi
 python run_pfcr.py ../results/pfcr_cls ../results/holdout3    # PFC-R, its ablation variants, competitors on mRMR inputs
 python run_pfcr_all.py ../results/pfcr_all_init               # ablation: GKFP on all data instead of each class
 python merge_all_init.py ../results/pfcr_cls ../results/pfcr_all_init ../results/pfcr
+python run_figs.py ../results/figs                           # FIGS, same splits and selection (about 4 min)
 
 # tables, figures and measures (minutes)
-python make_report_pfcr.py ../results/pfcr ../results/report_pfcr             # Tables 2-4, key_numbers.json
-python make_supp_pfcr.py ../results/pfcr ../results/interp_pfcr/semantic.csv supp_tables.tex   # Tables S1-S9
-python make_fig2_pfcr.py ../results/pfcr fig_tradeoff.pdf                     # Fig. 2
+python make_report_figs.py ../results/pfcr ../results/figs ../results/report_pfcr   # Tables 2-4, key_numbers.json
+python make_supp_figs.py ../results/pfcr ../results/interp_pfcr/semantic.csv supp_tables.tex ../results/figs   # Tables S1-S9
+python make_fig2_figs.py ../results/pfcr fig_tradeoff.pdf ../results/figs > ../results/report_pfcr/fig2_numbers.json   # Fig. 2
+python check_gradients.py                                                     # gradients of supplementary Section S1
 python fig1_pfcr.py fig_gkfp.pdf '["PFCR", 2, 2, 0.0, 0.0, 1, 1, "fisher"]'   # Fig. 1
 python interpret_pfcr.py ../results/pfcr ../results/interp_pfcr semantic      # fuzzy-set measures (Section 5.5)
 python interpret_pfcr.py ../results/pfcr ../results/interp_pfcr shape         # nesting of fuzzy sets
@@ -135,7 +141,9 @@ python tab_data.py tab_data.tex                                               # 
 ```
 
 Every fit is deterministic (seeds depend on the data set, the split and the number of rules), so reruns reproduce the
-stored results exactly. Two parts of the stored results were produced by patch scripts rather than by a single run:
+stored results exactly. imodels does not pass `random_state` to the trees inside FIGS, which then break ties with
+NumPy's global generator; `run_figs.py` seeds that generator before every FIGS fit and checks that each tested model
+reproduces its validation accuracy. Two parts of the stored results were produced by patch scripts rather than by a single run:
 the safeguard (`patch_safeguard.py`) and the two smaller penalty levels (`patch_rho.py`). Full reruns of several data
 sets gave identical results; `REPRODUCIBILITY.md` describes both patches and how they were verified.
 
@@ -169,13 +177,15 @@ python mk.py && Rscript run.R && python cmp.py
 
 The first version of the paper used a two-phase design: GKFP antecedents and Bayesian ideal-region consequents. It
 is kept as a baseline (`gkfp.py`, `run_holdout3.py`). The scripts of the earlier revision rounds are kept for
-reference and are listed in `REPRODUCIBILITY.md`.
+reference and are listed in `REPRODUCIBILITY.md`. December 2026: FIGS added to the comparison (`run_figs.py`,
+`results/figs/`, the `*_figs.py` report scripts, which replace `make_report_pfcr.py`, `make_supp_pfcr.py` and
+`make_fig2_pfcr.py` for the paper's tables and Fig. 2), and the check of the analytic gradients (`check_gradients.py`).
 
 ## Citation
 
 ```bibtex
 @unpublished{Ledo2026PFCR,
-  author = {Ledo, Luiz and Delgado, Myriam and Valente de Oliveira, Jos{\'e}},
+  author = {Ledo, Luiz and Valente de Oliveira, Jos{\'e}},
   title  = {Compact probabilistic fuzzy classifiers from {Gustafson--Kessel} clustering with focal point
             and penalized-likelihood fine-tuning},
   note   = {Submitted to Pattern Recognition Letters},
@@ -185,5 +195,5 @@ reference and are listed in `REPRODUCIBILITY.md`.
 
 ## Use of AI tools
 
-Claude (Anthropic) wrote the Python port and the PFC-R code. 
-The authors directed the work, and the paper's declaration of AI use describes this.
+Claude (Anthropic) wrote the Python port and the PFC-R code, proposed the design and ran the experiments and
+analyses. The authors directed the work, and the paper's declaration of AI use describes this.

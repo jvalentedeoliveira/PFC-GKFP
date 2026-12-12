@@ -1,8 +1,8 @@
 # Reproducibility notes
 
-Code, data files as used and per-run results for "Compact probabilistic fuzzy classifiers from Gustafson–Kessel clustering with focal point and penalized-likelihood fine-tuning" (L. Ledo, M. Delgado, J. Valente de Oliveira). Repository: https://github.com/jvalentedeoliveira/PFC-GKFP
+Code, data files as used and per-run results for "Compact probabilistic fuzzy classifiers from Gustafson–Kessel clustering with focal point and penalized-likelihood fine-tuning" (L. Ledo, J. Valente de Oliveira). Repository: https://github.com/jvalentedeoliveira/PFC-GKFP
 
-Python 3 (NumPy, SciPy, pandas, scikit-learn, matplotlib). All numbers, tables and figures of the revised manuscript
+Python 3 (NumPy, SciPy, pandas, scikit-learn, matplotlib; imodels for FIGS). All numbers, tables and figures of the revised manuscript
 and of the supplementary material are produced by these scripts.
 
 ## Main experiment (PFC-R, this revision)
@@ -22,6 +22,21 @@ initial partitions and keep the best training objective.
   their Fisher-input scores are taken from `results/holdout3` (same seeds). Saves after every split.
 - `pfcgk/make_report_pfcr.py`: Tables 2-4 and `key_numbers.json` (Friedman, Nemenyi CD, Wilcoxon-Holm, refit, collapses).
 - `pfcgk/make_supp_pfcr.py`: supplementary Tables S1-S9.
+- `pfcgk/run_figs.py` (added December 2026): FIGS (fast interpretable greedy-tree sums, imodels 3.0.4) under the same
+  protocol: the same splits and candidate inputs (Fisher or mRMR, d = 2..5), max_rules in {5, 10, 20} chosen on the
+  validation set, tested as fitted and after refitting; variants FIGS, FIGS-fisher, FIGS@d=k and FIGS@d=all. Class
+  probabilities are the sums of the trees' outputs clipped to [0, 1] and normalized (imodels' default softmax caps the
+  largest probability at 0.73 for two classes; its metrics are kept under `softmax`). imodels does not pass
+  `random_state` to the trees inside FIGS, which break ties with NumPy's global generator, so each fit seeds that
+  generator and every tested model is checked to reproduce its validation accuracy. `results/figs/*.pkl`.
+- `pfcgk/merge_figs.py`: adds the FIGS selections to the PFC-R results (runs matched by index, checked by sizes).
+- `pfcgk/make_report_figs.py`, `pfcgk/make_supp_figs.py`, `pfcgk/make_fig2_figs.py`: Tables 2-4, key numbers,
+  supplementary Tables S1-S9 and Fig. 2 with FIGS among the compared methods; these produce the paper's tables and
+  figure (the `*_pfcr.py` versions give the same tables without FIGS). Nemenyi constants beyond k = 10 are the
+  studentized range quantiles divided by sqrt(2).
+- `pfcgk/check_gradients.py`: writes out the gradients of supplementary Section S1 independently of `pfcr.py` and
+  compares them with central finite differences (largest absolute difference about 4e-10) and with the gradient that
+  `pfcr.py` passes to L-BFGS-B (differences of order 1e-16).
 - `pfcgk/interpret_pfcr.py`: transparency measures of the tested models (rules, conditions, distinct sets, coverage,
   maximum similarity, share of sets centred outside the data range, nesting of one set inside another, smallest peak
   membership within the data range), choice of the example, Table 5 and Fig. 3. The example is, among the data sets
@@ -37,14 +52,16 @@ initial partitions and keep the best training objective.
 cd pfcgk
 python run_holdout3.py ../results/holdout3                       # Fisher-input competitors and earlier designs
 python run_pfcr.py ../results/pfcr ../results/holdout3           # about 11 h on 2 cores with the final rho grid (includes the safeguard)
-python make_report_pfcr.py ../results/pfcr ../results/report_pfcr
+python run_figs.py ../results/figs                               # FIGS, about 4 min on 2 cores
+python make_report_figs.py ../results/pfcr ../results/figs ../results/report_pfcr
 python interpret_pfcr.py ../results/pfcr ../results/interp_pfcr semantic
 python compare_sets.py ../results/interp_pfcr/semantic.csv ../results/interp_ho3/semantic.csv ../results/interp_pfcr/sets.json
 python interpret_pfcr.py ../results/pfcr ../results/interp_pfcr shape
 python interpret_pfcr.py ../results/pfcr ../results/interp_pfcr select
 python interpret_pfcr.py ../results/pfcr ../results/interp_pfcr example WDBC 0
-python make_supp_pfcr.py ../results/pfcr ../results/interp_pfcr/semantic.csv supp_tables.tex
-python make_fig2_pfcr.py ../results/pfcr fig_tradeoff.pdf
+python make_supp_figs.py ../results/pfcr ../results/interp_pfcr/semantic.csv supp_tables.tex ../results/figs
+python make_fig2_figs.py ../results/pfcr fig_tradeoff.pdf ../results/figs > ../results/report_pfcr/fig2_numbers.json
+python check_gradients.py
 python fig1_pfcr.py fig_gkfp.pdf '["PFCR", 2, 2, 0.0, 0.0, 1, 1, "fisher"]'
 ```
 
