@@ -184,4 +184,4 @@ python fig2_tradeoff_ho.py ../results/holdout3 ../results/report_ho3/key_numbers
 python figures.py ../figs                          # Fig. 1
 ```
 The data set registry names "Adult.txt" as Australian, "Monk.txt" as Monk3 (MONK-3), "WBC.txt" as WDBC and
-"WDVG.txt" as Waveform; see the reply to the reviewers.
+"WDVG.txt" as Waveform.
