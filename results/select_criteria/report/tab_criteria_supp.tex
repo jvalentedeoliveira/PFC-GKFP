@@ -1,0 +1,47 @@
+\begin{longtable}{ll|cccc|cc}
+\caption{Model selection by validation accuracy, log-loss or Brier score (Section S5): test accuracy, Brier score, log-loss and expected calibration error, means over the 30 data sets with average ranks among the nine models selected by the same criterion in parentheses (for accuracy, among the seven methods of the paper), and mean numbers of rules and conditions. Same splits, grids and inputs as the paper; each model selected and tested as in the paper, only the validation criterion differs. For the SVM selected by log-loss or Brier score, accuracy is that of the argmax of its Platt-scaled probabilities (Section S5).}\\
+\hline
+Model & Selected by & Acc. & Brier & Log-loss & ECE & Rules & Cond.\\
+\hline
+\endfirsthead
+\hline
+Model & Selected by & Acc. & Brier & Log-loss & ECE & Rules & Cond.\\
+\hline
+\endhead
+PFC-R & accuracy & 0.808 (3.3) & 0.272 (2.2) & 0.461 (2.0) & 0.066 (4.4) & 4.6 & 14.5 \\
+ & log-loss & 0.811 (2.7) & 0.265 (2.4) & 0.447 (1.9) & 0.061 (4.8) & 4.6 & 13.1 \\
+ & Brier score & 0.809 (3.2) & 0.267 (2.6) & 0.452 (2.1) & 0.063 (4.3) & 4.7 & 14.0 \\
+\hline
+SFC & accuracy & 0.798 (4.0) & 0.283 (3.6) & 0.517 (2.9) & 0.059 (3.1) & 8.2 & 27.6 \\
+ & log-loss & 0.794 (4.2) & 0.281 (4.1) & 0.488 (3.4) & 0.056 (3.9) & 7.9 & 27.7 \\
+ & Brier score & 0.799 (4.0) & 0.278 (4.1) & 0.505 (3.0) & 0.059 (3.3) & 8.5 & 30.7 \\
+\hline
+Chi-FRBCS & accuracy & 0.794 (4.7) & 0.343 (6.5) & 1.513 (7.4) & 0.152 (7.9) & 83.6 & 344.3 \\
+ & log-loss & 0.778 (5.1) & 0.335 (7.0) & 1.143 (7.8) & 0.129 (8.0) & 76.5 & 332.6 \\
+ & Brier score & 0.791 (4.8) & 0.329 (6.8) & 1.328 (7.8) & 0.136 (7.9) & 90.9 & 386.3 \\
+\hline
+KNN & accuracy & 0.802 (3.7) & 0.294 (4.5) & 0.928 (6.7) & 0.083 (5.4) & -- & -- \\
+ & log-loss & 0.798 (3.8) & 0.277 (3.5) & 0.521 (4.5) & 0.059 (4.3) & -- & -- \\
+ & Brier score & 0.803 (3.6) & 0.275 (3.4) & 0.648 (6.0) & 0.066 (4.7) & -- & -- \\
+\hline
+SVM & accuracy & 0.813 (2.4) & 0.280 (3.7) & 0.526 (2.5) & 0.069 (4.2) & -- & -- \\
+ & log-loss & 0.816 (2.3) & 0.266 (2.9) & 0.504 (2.3) & 0.063 (4.3) & -- & -- \\
+ & Brier score & 0.817 (2.1) & 0.266 (2.9) & 0.506 (2.2) & 0.064 (4.3) & -- & -- \\
+\hline
+DT & accuracy & 0.793 (5.1) & 0.322 (6.6) & 1.084 (7.6) & 0.103 (7.1) & 20.8 & 125.4 \\
+ & log-loss & 0.783 (5.3) & 0.301 (5.9) & 0.600 (6.8) & 0.063 (5.7) & 8.6 & 31.9 \\
+ & Brier score & 0.791 (5.2) & 0.301 (6.0) & 0.747 (7.4) & 0.078 (6.7) & 13.6 & 66.0 \\
+\hline
+FIGS & accuracy & 0.793 (4.9) & 0.318 (6.2) & 0.919 (6.9) & 0.092 (6.6) & 13.2 & 54.7 \\
+ & log-loss & 0.790 (4.8) & 0.304 (5.9) & 0.654 (7.0) & 0.069 (6.3) & 8.7 & 28.2 \\
+ & Brier score & 0.793 (5.0) & 0.304 (6.3) & 0.777 (7.0) & 0.080 (6.8) & 11.6 & 45.3 \\
+\hline
+DT (depth $\le3$) & accuracy & 0.775 & 0.319 (6.4) & 0.663 (5.4) & 0.060 (3.6) & 5.8 & 15.4 \\
+ & log-loss & 0.766 & 0.316 (7.1) & 0.597 (6.6) & 0.057 (4.1) & 5.7 & 15.1 \\
+ & Brier score & 0.770 & 0.313 (6.8) & 0.636 (5.6) & 0.060 (3.9) & 5.9 & 16.0 \\
+\hline
+DT (depth $\le3$, Laplace) & accuracy & 0.775 & 0.315 (5.2) & 0.533 (3.6) & 0.055 (2.5) & 5.8 & 15.4 \\
+ & log-loss & 0.769 & 0.311 (6.2) & 0.523 (4.8) & 0.057 (3.6) & 6.0 & 16.4 \\
+ & Brier score & 0.771 & 0.310 (5.9) & 0.523 (3.9) & 0.057 (2.9) & 6.0 & 16.3 \\
+\hline
+\end{longtable}
