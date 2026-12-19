@@ -1,0 +1,21 @@
+{
+ "first_run": {
+  "test_acc": 0.8056236514757681,
+  "refit_acc": 0.7834117194438083,
+  "refit_change_points": -2.2211932031959813
+ },
+ "second_run": {
+  "acc": 0.8054043532301539,
+  "n_cond": 17.029999999999998
+ },
+ "final": {
+  "acc": 0.8084661848310998,
+  "n_cond": 14.49,
+  "refit_acc": 0.7999749937871949,
+  "refit_change_points": -0.8491191043904833
+ },
+ "finer_rho_grid": {
+  "acc_gain_points": 0.30618316009458635,
+  "conditions_removed": 2.5399999999999974
+ }
+}
