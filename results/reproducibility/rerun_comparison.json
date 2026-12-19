@@ -1,0 +1,233 @@
+{
+ "total": {
+  "rows": 131720,
+  "rows_same": 127598,
+  "sel": 1800,
+  "sel_same": 1737,
+  "test_same": 1678
+ },
+ "share_rows": 0.9687063467962345,
+ "share_sel": 0.965,
+ "share_test": 0.9322222222222222,
+ "mean_acc_stored": 0.8084661848310998,
+ "mean_acc_rerun": 0.8089203212732351,
+ "datasets_same_mean_acc": 26,
+ "datasets_with_changed_selection": [
+  "CTG",
+  "Faults",
+  "Segmentation",
+  "Waveform"
+ ],
+ "per_dataset": {
+  "Australian": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Banana": {
+   "rows": 1200,
+   "rows_same": 1200,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Blood": {
+   "rows": 3600,
+   "rows_same": 3600,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "CTG": {
+   "rows": 4840,
+   "rows_same": 4370,
+   "sel": 60,
+   "sel_same": 51,
+   "test_same": 31
+  },
+  "Diabetes": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Ecoli": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Faults": {
+   "rows": 4840,
+   "rows_same": 3456,
+   "sel": 60,
+   "sel_same": 37,
+   "test_same": 20
+  },
+  "German": {
+   "rows": 2400,
+   "rows_same": 2400,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Glass": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Haberman": {
+   "rows": 2400,
+   "rows_same": 2400,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Heart": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "ILPD": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Ionosphere": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Laryngeal1": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Laryngeal3": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Lithuanian": {
+   "rows": 1200,
+   "rows_same": 1200,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Liver": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Magic": {
+   "rows": 4840,
+   "rows_same": 4833,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Mammo": {
+   "rows": 4800,
+   "rows_same": 4800,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Monk3": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Phoneme": {
+   "rows": 4800,
+   "rows_same": 4800,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Segmentation": {
+   "rows": 4840,
+   "rows_same": 3118,
+   "sel": 60,
+   "sel_same": 33,
+   "test_same": 16
+  },
+  "Sonar": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Thyroid": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Vehicle": {
+   "rows": 4840,
+   "rows_same": 4828,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Vertebral": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "WDBC": {
+   "rows": 4840,
+   "rows_same": 4836,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Waveform": {
+   "rows": 4840,
+   "rows_same": 4317,
+   "sel": 60,
+   "sel_same": 56,
+   "test_same": 51
+  },
+  "Weaning": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  },
+  "Wine": {
+   "rows": 4840,
+   "rows_same": 4840,
+   "sel": 60,
+   "sel_same": 60,
+   "test_same": 60
+  }
+ }
+}
