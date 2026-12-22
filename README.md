@@ -3,7 +3,7 @@
 Code, data and per-run results for the paper
 
 > L. Ledo, J. Valente de Oliveira. *Compact probabilistic fuzzy classifiers through joint likelihood learning and
-> structural simplification.* Submitted to Pattern Recognition Letters.
+> structural simplification*, Submitted
 
 Every table, figure and number of the paper and of its supplementary material is produced by the scripts in this
 repository, from the data files in `data/`. From the stored results in `results/`, the tables, the figure and most
